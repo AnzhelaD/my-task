@@ -1,0 +1,30 @@
+<nb-card>
+  <nb-card-body>
+    <nb-list>
+      <nb-list-item *ngFor="let task of tasks$ | async">
+        <div>
+          <b>{{ task.name }}</b>
+          <div class="task-status" [ngClass]="task.state.replace(' ', '-')">
+            {{ task.state }}
+          </div>
+          <br />
+          Created: {{ task.createdAt | date:'short' }}<br />
+          Updated: {{ task.updatedAt | date:'short' }}<br />
+          Assigned to: {{ getUserName(task, (users$ | async) || []) }}
+        </div>
+        <div class="actions">
+          <button nbButton size="tiny" status="info" (click)="editTask(task)">
+            Edit
+          </button>
+          <button
+            nbButton
+            size="tiny"
+            status="danger"
+            (click)="deleteTask(task.id)">
+            Delete
+          </button>
+        </div>
+      </nb-list-item>
+    </nb-list>
+  </nb-card-body>
+</nb-card>

@@ -1,0 +1,24 @@
+<nb-card>
+  <nb-card-body>
+    <nb-list>
+      <nb-list-item *ngFor="let user of users$ | async">
+        <div>
+          <b>{{ user.name }}</b><br />
+          Assigned Task: {{ getAssignedTaskName(user, (tasks$ | async) || []) }}
+        </div>
+        <div class="actions">
+          <button nbButton size="tiny" status="info" (click)="editTask(user)">
+            Edit
+          </button>
+          <button
+            nbButton
+            size="tiny"
+            status="danger"
+            (click)="deleteUser(user.id)">
+            Delete
+          </button>
+        </div>
+      </nb-list-item>
+    </nb-list>
+  </nb-card-body>
+</nb-card>

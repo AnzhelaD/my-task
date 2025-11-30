@@ -1,0 +1,35 @@
+services:
+  my-task-spa:
+    image: my-task-spa:latest
+    container_name: my-task-spa
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+
+networks:
+  default:
+    name: my-task-network
+    external: true
+
+# create network !!!
+# docker network create my-task-network
+
+# Check network, is existing
+# docker network ls
+
+# Run application
+# docker compose up
+
+# Run application in background
+# docker compose up -d
+
+# Check container
+# docker compose ps
+
+# stop container
+# docker compose stop
+
+# stop container and delete it
+# docker compose down

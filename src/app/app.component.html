@@ -1,0 +1,55 @@
+<nb-layout>
+  <nb-layout-header fixed>
+    <h2>Task Manager</h2>
+  </nb-layout-header>
+
+  <nb-layout-column>
+    <nb-tabset>
+      <!-- TAB: Tasks -->
+      <nb-tab tabTitle="Tasks">
+        <div class="tab-content two-columns">
+          <!-- Форма -->
+          <nb-card class="half">
+            <nb-card-header>Create Task</nb-card-header>
+            <nb-card-body>
+              <app-task-form></app-task-form>
+            </nb-card-body>
+          </nb-card>
+
+          <!-- Список -->
+          <ng-container *ngIf="tasks$ | async as tasks">
+            <nb-card *ngIf="tasks.length > 0" class="half">
+              <nb-card-header>Task List</nb-card-header>
+              <nb-card-body>
+                <app-task-list></app-task-list>
+              </nb-card-body>
+            </nb-card>
+          </ng-container>
+        </div>
+      </nb-tab>
+
+      <!-- TAB: Users -->
+      <nb-tab tabTitle="Users">
+        <div class="tab-content two-columns">
+          <!-- Форма -->
+          <nb-card class="half">
+            <nb-card-header>Create User</nb-card-header>
+            <nb-card-body>
+              <app-user-form></app-user-form>
+            </nb-card-body>
+          </nb-card>
+
+          <!-- Список -->
+          <ng-container *ngIf="users$ | async as users">
+            <nb-card *ngIf="users.length > 0" class="half">
+              <nb-card-header>User List</nb-card-header>
+              <nb-card-body>
+                <app-user-list></app-user-list>
+              </nb-card-body>
+            </nb-card>
+          </ng-container>
+        </div>
+      </nb-tab>
+    </nb-tabset>
+  </nb-layout-column>
+</nb-layout>

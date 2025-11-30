@@ -1,0 +1,11 @@
+<nb-card>
+  <nb-card-header>{{ isEditMode ? 'Edit User' : 'Add User' }}</nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="form" (ngSubmit)="save()" class="user-form">
+      <input nbInput placeholder="Name" formControlName="name" />
+      <button nbButton status="primary" type="submit" [disabled]="form.invalid">
+        Save
+      </button>
+    </form>
+  </nb-card-body>
+</nb-card>

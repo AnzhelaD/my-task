@@ -1,0 +1,34 @@
+<nb-card>
+  <nb-card-header>{{ isEditMode ? 'Edit Task' : 'Add Task' }}</nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="form" (ngSubmit)="save()" class="user-form">
+      <input nbInput placeholder="Name" formControlName="name" />
+      <textarea
+        nbInput
+        placeholder="Description"
+        formControlName="description"></textarea>
+      <nb-select placeholder="State" formControlName="state">
+        <nb-option value="in queue">In Queue</nb-option>
+        <nb-option value="in progress">In Progress</nb-option>
+        <nb-option value="done">Done</nb-option>
+      </nb-select>
+
+      <nb-select placeholder="Assign User" formControlName="assignedUserId">
+        <nb-option [value]="null">None</nb-option>
+        <nb-option *ngFor="let user of users$ | async" [value]="user.id">
+          {{user.name}}
+        </nb-option>
+      </nb-select>
+
+      <nb-card-footer>
+        <button
+          nbButton
+          status="primary"
+          type="submit"
+          [disabled]="form.invalid">
+          Save
+        </button>
+      </nb-card-footer>
+    </form>
+  </nb-card-body>
+</nb-card>
